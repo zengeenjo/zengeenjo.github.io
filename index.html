@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قياس الخاتم | زنگين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly shop assistant, short Jordanian lines
+   IDEA: a jeweller's ring sizer laid on the phone
+   PICTURE: the live card / ring / string guide drawn at true size
+   COLOUR and TYPE: Zengeen green ground, cream text, gold marks; Cairo
+   LAYOUT: one calm column, three steps, result card at the end */
+:root{color-scheme:dark;--g:#0F3D2E;--g2:#14503c;--gold:#C9A24B;--c:#F4F0E6;--mute:#bfc9bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--c);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:20px 16px 48px}
+header{text-align:center;padding:8px 0 4px}
+.logo{font-size:34px;font-weight:800;line-height:1.05}
+.logo i{color:var(--gold);font-style:normal}
+.latin{letter-spacing:.3em;font-size:13px;color:var(--gold)}
+h1{font-size:26px;line-height:1.2;margin:14px 0 4px;text-wrap:balance}
+p{margin:6px 0}.mute{color:var(--mute);font-size:15px}
+.step{background:var(--g2);border-radius:18px;padding:18px 16px;margin-top:16px;border:1px solid #ffffff14}
+.step h2{font-size:20px;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--g);display:grid;place-items:center;font-size:16px}
+.stage{position:relative;user-select:none;-webkit-user-select:none;margin:14px 0;display:flex;justify-content:center;touch-action:pan-y}
+.card{border-radius:3.2mm;background:#C9A24B59;outline:1px dashed var(--gold);outline-offset:0;position:relative}
+.card span{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:14px;text-align:center;padding:8px}
+.ring{border-radius:50%;background:radial-gradient(circle,#C9A24B 0 2px,#C9A24Bb3 3px);outline:1px solid #F4F0E6aa;outline-offset:0}
+.ctl{display:flex;gap:8px;align-items:center}
+input[type=range]{flex:1;height:44px;accent-color:var(--gold)}
+button{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--c);cursor:pointer;padding:0 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{background:var(--gold);color:var(--g);font-weight:800;width:100%;margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tabs button[aria-pressed=true]{background:var(--gold);color:var(--g);font-weight:800}
+.ruler{position:relative;width:120px;border-inline-start:2px solid var(--c)}
+.ruler b{position:absolute;inset-inline-start:0;height:1px;background:var(--c)}
+.ruler em{position:absolute;inset-inline-start:30px;font-size:12px;font-style:normal;transform:translateY(-50%);color:var(--mute)}
+.mark{position:absolute;inset-inline-start:-14px;width:150px;height:3px;background:var(--gold);border-radius:2px}
+.mark::after{content:"العلامة";position:absolute;inset-inline-end:-4px;top:-26px;color:var(--gold);font-size:13px;font-weight:600}
+.start{position:absolute;top:-3px;inset-inline-start:-14px;width:150px;height:3px;background:var(--c)}
+.val{font-size:15px;color:var(--mute);text-align:center}
+.res{text-align:center;background:var(--c);color:var(--g);border-radius:18px;padding:18px;margin-top:16px}
+.big{font-size:clamp(44px,14vw,64px);font-weight:800;line-height:1.05}
+.res small{display:block;font-size:15px}
+.tip{background:#C9A24B26;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid #ffffff1c;white-space:nowrap}
+th{color:var(--gold);font-weight:600}
+tr.hit td{background:var(--gold);color:var(--g);font-weight:800}
+.scroll{overflow-x:auto}
+.wa{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:12px;border:1px solid var(--g);color:var(--g);font-weight:800;text-decoration:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.res{animation:pop .35s ease}@keyframes pop{from{transform:scale(.96);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">زنگين<i>.</i></div>
+  <div class="latin">ZENGEEN</div>
+  <h1>اعرف مقاس خاتمك من موبايلك</h1>
+  <p class="mute">بدون مسطرة. دقيقتين وبتعرف مقاسك. لا تعمل تكبير للصفحة بإصبعيك (zoom)، وحط الموبايل على طاولة.</p>
+</header>
+
+<section class="step" id="s1">
+  <h2><span class="n">1</span>ظبّط الشاشة بالبطاقة</h2>
+  <p>حط أي بطاقة بنكية (فيزا، بطاقة صراف، أو هوية) واقفة على الشاشة فوق المستطيل، وزبّط حجمه لحد ما حواف البطاقة تيجي على حواف المستطيل الذهبي بالزبط، لا أكبر ولا أصغر.</p>
+  <div class="stage" id="cStage"><div class="card" id="card"><span>حط البطاقة هون</span></div></div>
+  <div class="ctl">
+    <button type="button" id="cMinus" aria-label="أصغر">−</button>
+    <input type="range" id="cal" min="2.5" max="8" step="0.01" aria-label="حجم البطاقة">
+    <button type="button" id="cPlus" aria-label="أكبر">+</button>
+  </div>
+  <button class="main" type="button" id="calOk">تمام، طابقت ✓</button>
+</section>
+
+<section class="step" id="s2" hidden>
+  <h2><span class="n">2</span>قيس إصبعك</h2>
+  <p>اختار الطريقة الأسهل إلك:</p>
+  <div class="tabs">
+    <button type="button" id="tRing" aria-pressed="true">عندي خاتم</button>
+    <button type="button" id="tStr" aria-pressed="false">بخيط أو ورقة</button>
+  </div>
+
+  <div id="pRing">
+    <p>حط خاتم بيجي على نفس الإصبع على الشاشة، وكبّر الدائرة الذهبية لحد ما <b>تعبّي فتحة الخاتم من جوا</b> بالزبط: ما يظهر أخضر بينها وبين الخاتم، وما يطلع ذهبي تحت المعدن.</p>
+    <div class="stage" id="rStage" style="min-height:200px;align-items:center"><div class="ring" id="ring"></div></div>
+    <div class="ctl">
+      <button type="button" id="rMinus" aria-label="أصغر">−</button>
+      <input type="range" id="rd" min="13" max="26" step="0.05" value="18" aria-label="قطر الخاتم">
+      <button type="button" id="rPlus" aria-label="أكبر">+</button>
+    </div>
+    <p class="val" id="rVal"></p>
+  </div>
+
+  <div id="pStr" hidden>
+    <p>لف خيط أو شريط ورق رفيع حول أعرض جزء من إصبعك (عند العقدة)، مش مشدود كثير، وعلّم بالقلم وين بيلتقي. بعدين حط بداية الخيط عند الخط الأبيض، ونزّل العلامة الذهبية لحد علامتك بالشريط أو بأزرار + و −.</p>
+    <div class="stage" style="justify-content:center"><div class="ruler" id="ruler"><div class="start"></div><div class="mark" id="mark"></div></div></div>
+    <div class="ctl">
+      <button type="button" id="sMinus" aria-label="أقصر">−</button>
+      <input type="range" id="sl" min="40" max="80" step="0.1" value="57" aria-label="طول الخيط">
+      <button type="button" id="sPlus" aria-label="أطول">+</button>
+    </div>
+    <p class="val" id="sVal"></p>
+  </div>
+  <button class="main" type="button" id="go">طلّعلي المقاس</button>
+  <p class="mute" style="text-align:center"><a href="#s1" id="recal" style="color:var(--gold)">رجوع لضبط البطاقة</a></p>
+</section>
+
+<section id="s3" hidden>
+  <div class="res" id="res"></div>
+  <div class="step">
+    <h2>جدول المقاسات</h2>
+    <p class="mute">القطر الداخلي والمحيط بالمليمتر. المقاس الأوروبي هو المحيط بالمليمتر.</p>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CW=53.98,CH=85.6; // card standing up
+let ppm=96/25.4, mode='ring';
+try{const s=parseFloat(localStorage.getItem('zg-ppm'));if(s>=2.5&&s<=8)ppm=s}catch(e){}
+// sizes: US half steps, inner diameter = 11.63 + 0.8128*US
+const sizes=[];for(let u=4;u<=15.01;u+=0.5){const d=11.63+0.8128*u;sizes.push({u,d,c:d*Math.PI})}
+const fmt=(x,n=1)=>x.toFixed(n);
+function drawCard(){const c=$('card');c.style.width=CW*ppm+'px';c.style.height=CH*ppm+'px';$('cal').value=ppm}
+function drawRing(){const d=+$('rd').value;$('ring').style.width=$('ring').style.height=d*ppm+'px';$('rVal').textContent='القطر الداخلي: '+fmt(d)+' مم'}
+function drawRuler(){
+  const r=$('ruler'),max=82;r.style.height=max*ppm+'px';
+  r.querySelectorAll('b,em').forEach(e=>e.remove());
+  let h='';for(let mm=0;mm<=max;mm++){const w=mm%10?(mm%5?10:18):26;h+=`<b style="top:${mm*ppm}px;width:${w}px"></b>`;if(mm%10===0&&mm)h+=`<em style="top:${mm*ppm}px">${mm/10} سم</em>`}
+  r.insertAdjacentHTML('beforeend',h);
+  const L=+$('sl').value;$('mark').style.top=(L*ppm-1)+'px';$('sVal').textContent='طول الخيط: '+fmt(L)+' مم';
+}
+function nudge(id,step,fn){const i=$(id);i.value=(+i.value+step).toFixed(3);fn()}
+$('cal').addEventListener('input',e=>{ppm=+e.target.value;drawCard()});
+$('cMinus').onclick=()=>{ppm=Math.max(2.5,ppm-0.02);drawCard()};
+$('cPlus').onclick=()=>{ppm=Math.min(8,ppm+0.02);drawCard()};
+$('calOk').onclick=()=>{try{localStorage.setItem('zg-ppm',ppm)}catch(e){}
+  $('s2').hidden=false;drawRing();drawRuler();$('s2').scrollIntoView({behavior:'smooth'})};
+$('recal').onclick=e=>{e.preventDefault();$('s1').scrollIntoView({behavior:'smooth'})};
+$('rd').addEventListener('input',drawRing);
+$('rMinus').onclick=()=>nudge('rd',-0.05,drawRing);$('rPlus').onclick=()=>nudge('rd',0.05,drawRing);
+$('sl').addEventListener('input',drawRuler);
+$('sMinus').onclick=()=>nudge('sl',-0.2,drawRuler);$('sPlus').onclick=()=>nudge('sl',0.2,drawRuler);
+function setMode(m){mode=m;$('tRing').setAttribute('aria-pressed',m==='ring');$('tStr').setAttribute('aria-pressed',m==='str');$('pRing').hidden=m!=='ring';$('pStr').hidden=m!=='str';if(m==='str')drawRuler()}
+$('tRing').onclick=()=>setMode('ring');$('tStr').onclick=()=>setMode('str');
+$('go').onclick=()=>{
+  const d=mode==='ring'?+$('rd').value:+$('sl').value/Math.PI;
+  // nearest size; go up to the next one only if the reading is clearly above it
+  let s=sizes.find(x=>x.d>=d-0.15)||sizes[sizes.length-1];
+  const between=s.d-d>0.1;
+  if(d<sizes[0].d-0.15||d>sizes[sizes.length-1].d+0.15){
+    const msg=`قياسي طلع خارج الجدول: قطر ${fmt(d)} مم، محيط ${fmt(d*Math.PI)} مم - من صفحة قياس زنگين`;
+    $('res').innerHTML=`<small>مقاسك خارج الجدول</small><div class="tip">قياسك: قطر ${fmt(d)} مم، محيط ${fmt(d*Math.PI)} مم. تأكد من القياس مرة ثانية، وإذا طلع نفسه ابعتلنا عالواتساب.</div>
+     <a class="wa" href="https://wa.me/962793470077?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">ابعتلنا عالواتساب</a>`;
+    $('tbl').innerHTML='';$('tbl').closest('.step').hidden=true;
+    $('s3').hidden=false;$('s3').scrollIntoView({behavior:'smooth'});return;
+  }
+  $('tbl').closest('.step').hidden=false;
+  const txt=`مقاسي: US ${s.u} | أوروبي ${Math.round(s.c)} | قطر ${fmt(s.d)} مم`;
+  $('res').innerHTML=`<small>مقاسك التقريبي</small><div class="big">US ${s.u}</div>
+   <small>قياسك: قطر ${fmt(d)} مم</small><small>أوروبي ${Math.round(s.c)} · قطر داخلي ${fmt(s.d)} مم · محيط ${fmt(s.c)} مم</small>
+   <div class="tip">${between?'قياسك طلع بين مقاسين، فاخترنالك الأكبر. ':''}إذا كنت محتار بين مقاسين، خذ الأكبر. خواتم التنجستن والستانلس ما بتنوسع بعدين.</div>
+   <button class="main" type="button" id="copy" style="background:var(--g);color:var(--c)">انسخ المقاس</button>
+   <a class="wa" href="https://wa.me/962793470077?text=${encodeURIComponent(txt+' - من صفحة قياس زنگين')}" target="_blank" rel="noopener">ابعث المقاس عالواتساب مباشرة</a>
+   <p id="cpd" style="margin:6px 0 0;font-size:14px"></p>`;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cpd').textContent='انتسخ ✓ الصقه بمحادثتنا عالواتساب'}catch(e){$('cpd').textContent=txt}};
+  $('tbl').innerHTML='<tr><th>US</th><th>أوروبي</th><th>القطر مم</th><th>المحيط مم</th></tr>'+
+    sizes.filter(x=>x.u>=5&&x.u<=14).map(x=>`<tr class="${x.u===s.u?'hit':''}"><td>${x.u}</td><td>${Math.round(x.c)}</td><td>${fmt(x.d)}</td><td>${fmt(x.c)}</td></tr>`).join('');
+  $('s3').hidden=false;$('s3').scrollIntoView({behavior:'smooth'});
+};
+drawCard();
+}
+</script>
+</body>
+</html>
