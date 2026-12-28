@@ -40,7 +40,7 @@ button.main{background:var(--gold);color:var(--g);font-weight:800;width:100%;mar
 .ruler b{position:absolute;inset-inline-start:0;height:1px;background:var(--c)}
 .ruler em{position:absolute;inset-inline-start:30px;font-size:12px;font-style:normal;transform:translateY(-50%);color:var(--mute)}
 .mark{position:absolute;inset-inline-start:-14px;width:150px;height:3px;background:var(--gold);border-radius:2px}
-.mark::after{content:"العلامة";position:absolute;inset-inline-end:-4px;top:-26px;color:var(--gold);font-size:13px;font-weight:600}
+.mark::after{content:attr(data-label);position:absolute;inset-inline-end:-4px;top:-26px;color:var(--gold);font-size:13px;font-weight:600}
 .start{position:absolute;top:-3px;inset-inline-start:-14px;width:150px;height:3px;background:var(--c)}
 .val{font-size:15px;color:var(--mute);text-align:center}
 .res{text-align:center;background:var(--c);color:var(--g);border-radius:18px;padding:18px;margin-top:16px}
@@ -53,69 +53,76 @@ th{color:var(--gold);font-weight:600}
 tr.hit td{background:var(--gold);color:var(--g);font-weight:800}
 .scroll{overflow-x:auto}
 .wa{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border-radius:12px;border:1px solid var(--g);color:var(--g);font-weight:800;text-decoration:none}
+.lang{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.lang button{min-width:110px}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--g);font-weight:800}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.res{animation:pop .35s ease}@keyframes pop{from{transform:scale(.96);opacity:0}}}
 </style>
 </head>
 <body>
 <main>
+<div class="lang" role="group" aria-label="اللغة / Language" dir="rtl">
+  <button type="button" id="lAr" lang="ar" aria-pressed="true">العربية</button>
+  <button type="button" id="lEn" lang="en" aria-pressed="false">English</button>
+</div>
 <header>
-  <div class="logo">زنگين<i>.</i></div>
+  <div class="logo" dir="rtl">زنگين<i>.</i></div>
   <div class="latin">ZENGEEN</div>
-  <h1>اعرف مقاس خاتمك من موبايلك</h1>
-  <p class="mute">بدون مسطرة. دقيقتين وبتعرف مقاسك. لا تعمل تكبير للصفحة بإصبعيك (zoom)، وحط الموبايل على طاولة.</p>
+  <h1 data-t="h1">اعرف مقاس خاتمك من موبايلك</h1>
+  <p class="mute" data-t="intro">بدون مسطرة. دقيقتين وبتعرف مقاسك. لا تعمل تكبير للصفحة بإصبعيك (zoom)، وحط الموبايل على طاولة.</p>
 </header>
 
 <section class="step" id="s1">
-  <h2><span class="n">1</span>ظبّط الشاشة بالبطاقة</h2>
-  <p>حط أي بطاقة بنكية (فيزا، بطاقة صراف، أو هوية) واقفة على الشاشة فوق المستطيل، وزبّط حجمه لحد ما حواف البطاقة تيجي على حواف المستطيل الذهبي بالزبط، لا أكبر ولا أصغر.</p>
-  <div class="stage" id="cStage"><div class="card" id="card"><span>حط البطاقة هون</span></div></div>
+  <h2><span class="n">1</span><span data-t="s1">ظبّط الشاشة بالبطاقة</span></h2>
+  <p data-t="s1p">حط أي بطاقة بنكية (فيزا، بطاقة صراف، أو هوية) واقفة على الشاشة فوق المستطيل، وزبّط حجمه لحد ما حواف البطاقة تيجي على حواف المستطيل الذهبي بالزبط، لا أكبر ولا أصغر.</p>
+  <div class="stage" id="cStage"><div class="card" id="card"><span data-t="card">حط البطاقة هون</span></div></div>
   <div class="ctl">
-    <button type="button" id="cMinus" aria-label="أصغر">−</button>
-    <input type="range" id="cal" min="2.5" max="8" step="0.01" aria-label="حجم البطاقة">
-    <button type="button" id="cPlus" aria-label="أكبر">+</button>
+    <button type="button" id="cMinus" data-a="cMinus" aria-label="أصغر">−</button>
+    <input type="range" id="cal" min="2.5" max="8" step="0.01" data-a="cal" aria-label="حجم البطاقة">
+    <button type="button" id="cPlus" data-a="cPlus" aria-label="أكبر">+</button>
   </div>
-  <button class="main" type="button" id="calOk">تمام، طابقت ✓</button>
+  <button class="main" type="button" id="calOk" data-t="calOk">تمام، طابقت ✓</button>
 </section>
 
 <section class="step" id="s2" hidden>
-  <h2><span class="n">2</span>قيس إصبعك</h2>
-  <p>اختار الطريقة الأسهل إلك:</p>
+  <h2><span class="n">2</span><span data-t="s2">قيس إصبعك</span></h2>
+  <p data-t="pick">اختار الطريقة الأسهل إلك:</p>
   <div class="tabs">
-    <button type="button" id="tRing" aria-pressed="true">عندي خاتم</button>
-    <button type="button" id="tStr" aria-pressed="false">بخيط أو ورقة</button>
+    <button type="button" id="tRing" aria-pressed="true" data-t="tRing">عندي خاتم</button>
+    <button type="button" id="tStr" aria-pressed="false" data-t="tStr">بخيط أو ورقة</button>
   </div>
 
   <div id="pRing">
-    <p>حط خاتم بيجي على نفس الإصبع على الشاشة، وكبّر الدائرة الذهبية لحد ما <b>تعبّي فتحة الخاتم من جوا</b> بالزبط: ما يظهر أخضر بينها وبين الخاتم، وما يطلع ذهبي تحت المعدن.</p>
+    <p data-t="ringP">حط خاتم بيجي على نفس الإصبع على الشاشة، وكبّر الدائرة الذهبية لحد ما <b>تعبّي فتحة الخاتم من جوا</b> بالزبط: ما يظهر أخضر بينها وبين الخاتم، وما يطلع ذهبي تحت المعدن.</p>
     <div class="stage" id="rStage" style="min-height:200px;align-items:center"><div class="ring" id="ring"></div></div>
     <div class="ctl">
-      <button type="button" id="rMinus" aria-label="أصغر">−</button>
-      <input type="range" id="rd" min="13" max="26" step="0.05" value="18" aria-label="قطر الخاتم">
-      <button type="button" id="rPlus" aria-label="أكبر">+</button>
+      <button type="button" id="rMinus" data-a="rMinus" aria-label="أصغر">−</button>
+      <input type="range" id="rd" min="13" max="26" step="0.05" value="18" data-a="rd" aria-label="قطر الخاتم">
+      <button type="button" id="rPlus" data-a="rPlus" aria-label="أكبر">+</button>
     </div>
     <p class="val" id="rVal"></p>
   </div>
 
   <div id="pStr" hidden>
-    <p>لف خيط أو شريط ورق رفيع حول أعرض جزء من إصبعك (عند العقدة)، مش مشدود كثير، وعلّم بالقلم وين بيلتقي. بعدين حط بداية الخيط عند الخط الأبيض، ونزّل العلامة الذهبية لحد علامتك بالشريط أو بأزرار + و −.</p>
-    <div class="stage" style="justify-content:center"><div class="ruler" id="ruler"><div class="start"></div><div class="mark" id="mark"></div></div></div>
+    <p data-t="strP">لف خيط أو شريط ورق رفيع حول أعرض جزء من إصبعك (عند العقدة)، مش مشدود كثير، وعلّم بالقلم وين بيلتقي. بعدين حط بداية الخيط عند الخط الأبيض، ونزّل العلامة الذهبية لحد علامتك بالشريط أو بأزرار + و −.</p>
+    <div class="stage" style="justify-content:center"><div class="ruler" id="ruler"><div class="start"></div><div class="mark" id="mark" data-label="العلامة"></div></div></div>
     <div class="ctl">
-      <button type="button" id="sMinus" aria-label="أقصر">−</button>
-      <input type="range" id="sl" min="40" max="80" step="0.1" value="57" aria-label="طول الخيط">
-      <button type="button" id="sPlus" aria-label="أطول">+</button>
+      <button type="button" id="sMinus" data-a="sMinus" aria-label="أقصر">−</button>
+      <input type="range" id="sl" min="40" max="80" step="0.1" value="57" data-a="sl" aria-label="طول الخيط">
+      <button type="button" id="sPlus" data-a="sPlus" aria-label="أطول">+</button>
     </div>
     <p class="val" id="sVal"></p>
   </div>
-  <button class="main" type="button" id="go">طلّعلي المقاس</button>
-  <p class="mute" style="text-align:center"><a href="#s1" id="recal" style="color:var(--gold)">رجوع لضبط البطاقة</a></p>
+  <button class="main" type="button" id="go" data-t="go">طلّعلي المقاس</button>
+  <p class="mute" style="text-align:center"><a href="#s1" id="recal" style="color:var(--gold)" data-t="recal">رجوع لضبط البطاقة</a></p>
 </section>
 
 <section id="s3" hidden>
   <div class="res" id="res"></div>
   <div class="step">
-    <h2>جدول المقاسات</h2>
-    <p class="mute">القطر الداخلي والمحيط بالمليمتر. المقاس الأوروبي هو المحيط بالمليمتر.</p>
+    <h2 data-t="tblH">جدول المقاسات</h2>
+    <p class="mute" data-t="tblP">القطر الداخلي والمحيط بالمليمتر. المقاس الأوروبي هو المحيط بالمليمتر.</p>
     <div class="scroll"><table id="tbl"></table></div>
   </div>
 </section>
@@ -130,14 +137,57 @@ try{const s=parseFloat(localStorage.getItem('zg-ppm'));if(s>=2.5&&s<=8)ppm=s}cat
 // sizes: US half steps, inner diameter = 11.63 + 0.8128*US
 const sizes=[];for(let u=4;u<=15.01;u+=0.5){const d=11.63+0.8128*u;sizes.push({u,d,c:d*Math.PI})}
 const fmt=(x,n=1)=>x.toFixed(n);
+// Arabic page text lives in the HTML; EN holds its English version, by data-t / data-a key.
+const EN={
+h1:'Find your ring size with your phone',
+intro:'No ruler needed. It takes two minutes. Don’t pinch to zoom the page, and lay your phone flat on a table.',
+s1:'Match the screen to a card',
+s1p:'Stand any bank card (Visa, ATM card or ID) upright on the screen over the rectangle. Adjust the size until the gold edges line up exactly with the edges of the card, no bigger and no smaller.',
+card:'Place your card here',calOk:'Done, it matches ✓',
+s2:'Measure your finger',pick:'Choose whichever is easier for you:',tRing:'I have a ring',tStr:'String or paper',
+ringP:'Lay a ring that fits the same finger on the screen. Enlarge the gold circle until it <b>exactly fills the inside of the ring</b>: no green showing between them, and no gold under the metal.',
+strP:'Wrap a string or thin paper strip around the widest part of your finger (the knuckle), not too tight, and mark where it meets with a pen. Then put the start of the string on the white line and move the gold marker down to your mark with the slider or the + and − buttons.',
+go:'Show my size',recal:'Back to card matching',
+tblH:'Size chart',tblP:'Inner diameter and circumference in millimetres. The European size is the circumference in millimetres.'};
+const ENA={cMinus:'Smaller',cal:'Card size',cPlus:'Bigger',rMinus:'Smaller',rd:'Ring diameter',rPlus:'Bigger',sMinus:'Shorter',sl:'String length',sPlus:'Longer'};
+// text the script writes
+const TX={
+ar:{title:document.title,mark:'العلامة',cm:'سم',inner:d=>`القطر الداخلي: ${d} مم`,str:l=>`طول الخيط: ${l} مم`,
+ from:' - من صفحة قياس زنگين',
+ outMsg:(d,c)=>`قياسي طلع خارج الجدول: قطر ${d} مم، محيط ${c} مم`,outH:'مقاسك خارج الجدول',
+ outTip:(d,c)=>`قياسك: قطر ${d} مم، محيط ${c} مم. تأكد من القياس مرة ثانية، وإذا طلع نفسه ابعتلنا عالواتساب.`,outWa:'ابعتلنا عالواتساب',
+ size:(u,e,d)=>`مقاسي: US ${u} | أوروبي ${e} | قطر ${d} مم`,resH:'مقاسك التقريبي',yours:d=>`قياسك: قطر ${d} مم`,
+ line:(e,d,c)=>`أوروبي ${e} · قطر داخلي ${d} مم · محيط ${c} مم`,between:'قياسك طلع بين مقاسين، فاخترنالك الأكبر. ',
+ tip:'إذا كنت محتار بين مقاسين، خذ الأكبر. خواتم التنجستن والستانلس ما بتنوسع بعدين.',
+ copy:'انسخ المقاس',wa:'ابعث المقاس عالواتساب مباشرة',copied:'انتسخ ✓ الصقه بمحادثتنا عالواتساب',th:['US','أوروبي','القطر مم','المحيط مم']},
+en:{title:'Ring size | Zengeen',mark:'Marker',cm:'cm',inner:d=>`Inner diameter: ${d} mm`,str:l=>`String length: ${l} mm`,
+ from:' - from the Zengeen ring size page',
+ outMsg:(d,c)=>`My measurement is outside the chart: diameter ${d} mm, circumference ${c} mm`,outH:'Your size is outside the chart',
+ outTip:(d,c)=>`Your measurement: diameter ${d} mm, circumference ${c} mm. Please measure again, and if you get the same result, message us on WhatsApp.`,outWa:'Message us on WhatsApp',
+ size:(u,e,d)=>`My size: US ${u} | EU ${e} | diameter ${d} mm`,resH:'Your approximate size',yours:d=>`Your measurement: ${d} mm diameter`,
+ line:(e,d,c)=>`EU ${e} · inner diameter ${d} mm · circumference ${c} mm`,between:'You measured between two sizes, so we picked the larger one. ',
+ tip:'If you’re unsure between two sizes, take the larger one. Tungsten and stainless steel rings can’t be enlarged later.',
+ copy:'Copy my size',wa:'Send my size on WhatsApp',copied:'Copied ✓ Paste it in our WhatsApp chat',th:['US','EU','Diameter mm','Circumf. mm']}};
+const AR={},ARA={};
+document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.innerHTML);
+document.querySelectorAll('[data-a]').forEach(e=>ARA[e.dataset.a]=e.getAttribute('aria-label'));
+let t=TX.ar,last=null;
+function setLang(l){
+  t=TX[l];const en=l==='en',H=document.documentElement;H.lang=l;H.dir=en?'ltr':'rtl';document.title=t.title;
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(en?EN:AR)[e.dataset.t]);
+  document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',(en?ENA:ARA)[e.dataset.a]));
+  $('mark').dataset.label=t.mark;
+  $('lAr').setAttribute('aria-pressed',!en);$('lEn').setAttribute('aria-pressed',en);
+  drawRing();drawRuler();if(last!==null)showResult(last);
+}
 function drawCard(){const c=$('card');c.style.width=CW*ppm+'px';c.style.height=CH*ppm+'px';$('cal').value=ppm}
-function drawRing(){const d=+$('rd').value;$('ring').style.width=$('ring').style.height=d*ppm+'px';$('rVal').textContent='القطر الداخلي: '+fmt(d)+' مم'}
+function drawRing(){const d=+$('rd').value;$('ring').style.width=$('ring').style.height=d*ppm+'px';$('rVal').textContent=t.inner(fmt(d))}
 function drawRuler(){
   const r=$('ruler'),max=82;r.style.height=max*ppm+'px';
   r.querySelectorAll('b,em').forEach(e=>e.remove());
-  let h='';for(let mm=0;mm<=max;mm++){const w=mm%10?(mm%5?10:18):26;h+=`<b style="top:${mm*ppm}px;width:${w}px"></b>`;if(mm%10===0&&mm)h+=`<em style="top:${mm*ppm}px">${mm/10} سم</em>`}
+  let h='';for(let mm=0;mm<=max;mm++){const w=mm%10?(mm%5?10:18):26;h+=`<b style="top:${mm*ppm}px;width:${w}px"></b>`;if(mm%10===0&&mm)h+=`<em style="top:${mm*ppm}px">${mm/10} ${t.cm}</em>`}
   r.insertAdjacentHTML('beforeend',h);
-  const L=+$('sl').value;$('mark').style.top=(L*ppm-1)+'px';$('sVal').textContent='طول الخيط: '+fmt(L)+' مم';
+  const L=+$('sl').value;$('mark').style.top=(L*ppm-1)+'px';$('sVal').textContent=t.str(fmt(L));
 }
 function nudge(id,step,fn){const i=$(id);i.value=(+i.value+step).toFixed(3);fn()}
 $('cal').addEventListener('input',e=>{ppm=+e.target.value;drawCard()});
@@ -153,31 +203,38 @@ $('sMinus').onclick=()=>nudge('sl',-0.2,drawRuler);$('sPlus').onclick=()=>nudge(
 function setMode(m){mode=m;$('tRing').setAttribute('aria-pressed',m==='ring');$('tStr').setAttribute('aria-pressed',m==='str');$('pRing').hidden=m!=='ring';$('pStr').hidden=m!=='str';if(m==='str')drawRuler()}
 $('tRing').onclick=()=>setMode('ring');$('tStr').onclick=()=>setMode('str');
 $('go').onclick=()=>{
-  const d=mode==='ring'?+$('rd').value:+$('sl').value/Math.PI;
+  last=mode==='ring'?+$('rd').value:+$('sl').value/Math.PI;
+  showResult(last);$('s3').scrollIntoView({behavior:'smooth'});
+};
+const waLink=(msg,label)=>`<a class="wa" href="https://wa.me/962793470077?text=${encodeURIComponent(msg+t.from)}" target="_blank" rel="noopener">${label}</a>`;
+function showResult(d){
+  $('s3').hidden=false;
   // nearest size; go up to the next one only if the reading is clearly above it
   let s=sizes.find(x=>x.d>=d-0.15)||sizes[sizes.length-1];
   const between=s.d-d>0.1;
   if(d<sizes[0].d-0.15||d>sizes[sizes.length-1].d+0.15){
-    const msg=`قياسي طلع خارج الجدول: قطر ${fmt(d)} مم، محيط ${fmt(d*Math.PI)} مم - من صفحة قياس زنگين`;
-    $('res').innerHTML=`<small>مقاسك خارج الجدول</small><div class="tip">قياسك: قطر ${fmt(d)} مم، محيط ${fmt(d*Math.PI)} مم. تأكد من القياس مرة ثانية، وإذا طلع نفسه ابعتلنا عالواتساب.</div>
-     <a class="wa" href="https://wa.me/962793470077?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">ابعتلنا عالواتساب</a>`;
-    $('tbl').innerHTML='';$('tbl').closest('.step').hidden=true;
-    $('s3').hidden=false;$('s3').scrollIntoView({behavior:'smooth'});return;
+    const D=fmt(d),C=fmt(d*Math.PI);
+    $('res').innerHTML=`<small>${t.outH}</small><div class="tip">${t.outTip(D,C)}</div>
+     ${waLink(t.outMsg(D,C),t.outWa)}`;
+    $('tbl').innerHTML='';$('tbl').closest('.step').hidden=true;return;
   }
   $('tbl').closest('.step').hidden=false;
-  const txt=`مقاسي: US ${s.u} | أوروبي ${Math.round(s.c)} | قطر ${fmt(s.d)} مم`;
-  $('res').innerHTML=`<small>مقاسك التقريبي</small><div class="big">US ${s.u}</div>
-   <small>قياسك: قطر ${fmt(d)} مم</small><small>أوروبي ${Math.round(s.c)} · قطر داخلي ${fmt(s.d)} مم · محيط ${fmt(s.c)} مم</small>
-   <div class="tip">${between?'قياسك طلع بين مقاسين، فاخترنالك الأكبر. ':''}إذا كنت محتار بين مقاسين، خذ الأكبر. خواتم التنجستن والستانلس ما بتنوسع بعدين.</div>
-   <button class="main" type="button" id="copy" style="background:var(--g);color:var(--c)">انسخ المقاس</button>
-   <a class="wa" href="https://wa.me/962793470077?text=${encodeURIComponent(txt+' - من صفحة قياس زنگين')}" target="_blank" rel="noopener">ابعث المقاس عالواتساب مباشرة</a>
+  const eu=Math.round(s.c),txt=t.size(s.u,eu,fmt(s.d)),copied=t.copied;
+  $('res').innerHTML=`<small>${t.resH}</small><div class="big">US ${s.u}</div>
+   <small>${t.yours(fmt(d))}</small><small>${t.line(eu,fmt(s.d),fmt(s.c))}</small>
+   <div class="tip">${between?t.between:''}${t.tip}</div>
+   <button class="main" type="button" id="copy" style="background:var(--g);color:var(--c)">${t.copy}</button>
+   ${waLink(txt,t.wa)}
    <p id="cpd" style="margin:6px 0 0;font-size:14px"></p>`;
-  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cpd').textContent='انتسخ ✓ الصقه بمحادثتنا عالواتساب'}catch(e){$('cpd').textContent=txt}};
-  $('tbl').innerHTML='<tr><th>US</th><th>أوروبي</th><th>القطر مم</th><th>المحيط مم</th></tr>'+
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cpd').textContent=copied}catch(e){$('cpd').textContent=txt}};
+  $('tbl').innerHTML='<tr>'+t.th.map(h=>`<th>${h}</th>`).join('')+'</tr>'+
     sizes.filter(x=>x.u>=5&&x.u<=14).map(x=>`<tr class="${x.u===s.u?'hit':''}"><td>${x.u}</td><td>${Math.round(x.c)}</td><td>${fmt(x.d)}</td><td>${fmt(x.c)}</td></tr>`).join('');
-  $('s3').hidden=false;$('s3').scrollIntoView({behavior:'smooth'});
-};
-drawCard();
+}
+// Arabic by default; a choice lasts through reloads of this tab only
+const pick=l=>{try{sessionStorage.setItem('zg-lang',l)}catch(e){}setLang(l)};
+$('lAr').onclick=()=>pick('ar');$('lEn').onclick=()=>pick('en');
+let saved='ar';try{if(sessionStorage.getItem('zg-lang')==='en')saved='en'}catch(e){}
+drawCard();setLang(saved);
 }
 </script>
 </body>
